@@ -29,9 +29,6 @@ export default function RootLayout({ children }) {
     <html lang="fa" dir="rtl" className={vazirmatn.className}>
       <body>
         <ScrollTopComponent />
-        <a href="#" className={styles.link}>
-          <Image src={bannerTop} alt="banner" width={1431} height={60} />
-        </a>
         {!isPublicRoute ? (
           <CartProvider>
             <HeaderComponent />
