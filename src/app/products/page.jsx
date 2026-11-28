@@ -1,4 +1,4 @@
-import LatestProducts from "@/features/products/components/latest-product/Latest-Products.component";
+import ProductList from "@/features/products/components/prodcut-list/Products-List.component";
 
 import FiltersProvider from "../../features/products/providers/filters.provider";
 import ProductsProvider from "../../features/products/providers/products.provider";
@@ -10,7 +10,7 @@ export default async function page({ searchParams }) {
   return (
     <FiltersProvider defaultFilters={defaultFilters}>
       {/* <ProductsProvider> */}
-      <LatestProducts />
+      <ProductList />
       {/* </ProductsProvider> */}
     </FiltersProvider>
   );

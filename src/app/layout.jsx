@@ -1,10 +1,8 @@
 "use client";
 
 import { Vazirmatn } from "next/font/google";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 
-import bannerTop from "@/../public/images/banner/banner-top.gif";
 import { CartProvider } from "@/features/cart/providers/CartProviders";
 
 import FooterComponent from "@/components/layout/footer/footer.component";
