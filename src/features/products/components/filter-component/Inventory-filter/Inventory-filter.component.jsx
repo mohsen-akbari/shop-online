@@ -2,11 +2,13 @@
 
 import { useContext } from "react";
 
+import useFilters from "@/features/products/hooks/use-filters";
+import { FiltersContext } from "@/features/products/providers/filters.provider";
+
 import RadioFilterComponent from "../../../../../components/ui/radio-filter/radio-filter.component";
-import { FiltersContext } from "@/app/products/providers/filters/filters.provider";
 
 export default function InventoryFilterComponent() {
-  const { filters, dispatchFilters } = useContext(FiltersContext);
+  const { filters, dispatchFilters } = useFilters();
 
   const changeHandler = (value) => {
     dispatchFilters({ type: "updated_filter", key: "Inventory", value });

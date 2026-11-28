@@ -2,7 +2,8 @@
 
 import { useContext } from "react";
 
-import { FiltersContext } from "@/app/products/providers/filters/filters.provider";
+import useFilters from "@/features/products/hooks/use-filters";
+import { FiltersContext } from "@/features/products/providers/filters.provider";
 
 import CardComponent from "@/components/ui/card/card.component";
 
@@ -11,7 +12,7 @@ import styles from "./brand-filter.module.css";
 const options = ["سامسونگ", "شیائومی", "اپل"];
 
 export default function BrandFilterComponent() {
-  const { dispatchFilters, filters } = useContext(FiltersContext);
+  const { dispatchFilters, filters } = useFilters();
 
   const select = filters.brand ?? "";
 

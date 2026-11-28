@@ -9,10 +9,11 @@ import {
   useState,
 } from "react";
 
-import { FiltersContext } from "@/app/products/providers/filters/filters.provider";
+// import { FiltersContext } from "@/features/products/context/filters.context";
 
 import { enTofaNum } from "@/utils/convert.utils";
 
+import useFilters from "../../hooks/use-filters";
 import InventoryFilterComponent from "../filter-component/Inventory-filter/Inventory-filter.component";
 import FilteringProductsComponent from "../filtering-box/filtering-products.component";
 import ProductBox from "../product-box/Product-Box.component";
@@ -22,7 +23,7 @@ import SortingProductsComponent from "../sorting-box/sorting-products.component"
 import styles from "./product-List.module.css";
 
 export default function ProductList() {
-  const { filters } = useContext(FiltersContext);
+  const { filters } = useFilters();
 
   const [visibleProducts, setVisibleProducts] = useState([]);
   const [page, setPage] = useState(1);

@@ -2,9 +2,11 @@
 
 import React, { useContext } from "react";
 
-import { FiltersContext } from "@/app/products/providers/filters/filters.provider";
+import { FiltersContext } from "@/features/products/providers/filters.provider";
 
 import OcticonSortAsc16 from "@/icons/OcticonSortAsc16";
+
+import useFilters from "../../hooks/use-filters";
 
 import styles from "./sorting-products.module.css";
 
@@ -16,7 +18,7 @@ const options = [
 ];
 
 export default function SortingProductsComponent() {
-  const { dispatchFilters, filters } = useContext(FiltersContext);
+  const { dispatchFilters, filters } = useFilters();
 
   const selectedSort = filters.sort?.value || "بهترین";
 

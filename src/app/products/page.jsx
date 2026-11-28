@@ -1,7 +1,7 @@
 import LatestProducts from "@/features/products/components/latest-product/Latest-Products.component";
 
-import FiltersProvider from "./providers/filters/filters.provider";
-import ProductsProvider from "./providers/products/products.provider";
+import FiltersProvider from "../../features/products/providers/filters.provider";
+import ProductsProvider from "../../features/products/providers/products.provider";
 
 export default async function page({ searchParams }) {
   // const defaultFilters = generateDefaultFilters(searchParams);

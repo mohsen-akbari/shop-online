@@ -2,7 +2,8 @@
 
 import { useContext, useEffect, useState } from "react";
 
-import { FiltersContext } from "@/app/products/providers/filters/filters.provider";
+import useFilters from "@/features/products/hooks/use-filters";
+import { FiltersContext } from "@/features/products/providers/filters.provider";
 
 import SelectComponent from "@/components/ui/select/select.component";
 
@@ -15,7 +16,7 @@ const options = [
 
 export default function SortComponent() {
   // const [selectedOption, setSelectedOption] = useState(options[0]);
-  const { dispatchFilters } = useContext(FiltersContext);
+  const { dispatchFilters } = useFilters();
 
   const handleChange = (selectedOption) => {
     dispatchFilters({
