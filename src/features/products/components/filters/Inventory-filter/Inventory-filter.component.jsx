@@ -1,9 +1,6 @@
 "use client";
 
-import { useContext } from "react";
-
 import useFilters from "@/features/products/hooks/use-filters";
-import { FiltersContext } from "@/features/products/providers/filters.provider";
 
 import RadioFilterComponent from "../../../../../components/ui/radio-filter/radio-filter.component";
 

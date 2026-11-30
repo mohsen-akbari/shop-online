@@ -9,16 +9,14 @@ import {
   useState,
 } from "react";
 
-// import { FiltersContext } from "@/features/products/context/filters.context";
-
 import { enTofaNum } from "@/utils/convert.utils";
 
 import useFilters from "../../hooks/use-filters";
-import InventoryFilterComponent from "../filter-component/Inventory-filter/Inventory-filter.component";
-import FilteringProductsComponent from "../filtering-box/filtering-products.component";
+import InventoryFilterComponent from "../filters/Inventory-filter/Inventory-filter.component";
+import BrandFilterComponent from "../filters/brand-filter/brand-filter.component";
+import SortingProductsComponent from "../filters/sorting-products/sorting-products.component";
 import ProductBox from "../product-box/Product-Box.component";
-import SkeletonBoxComponent from "../skeleton/skeleton-box.component";
-import SortingProductsComponent from "../sorting-box/sorting-products.component";
+import SkeletonBoxComponent from "../skeleton-box/skeleton-box.component";
 
 import styles from "./product-List.module.css";
 
@@ -278,7 +276,7 @@ export default function ProductList() {
       </div>
 
       <div className={styles["side-filter"]}>
-        <FilteringProductsComponent />
+        <BrandFilterComponent />
         <InventoryFilterComponent />
       </div>
 

@@ -1,12 +1,10 @@
 "use client";
 
-import React, { useContext } from "react";
-
-import { FiltersContext } from "@/features/products/providers/filters.provider";
+import React from "react";
 
 import OcticonSortAsc16 from "@/icons/OcticonSortAsc16";
 
-import useFilters from "../../hooks/use-filters";
+import useFilters from "../../../hooks/use-filters";
 
 import styles from "./sorting-products.module.css";
 
