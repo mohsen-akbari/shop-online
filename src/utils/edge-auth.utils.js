@@ -1,22 +1,6 @@
-import { jwtVerify, decodeJwt,  } from "jose/jwt/verify";
+import { jwtVerify } from "jose/jwt/verify";
 
-const secret = new TextEncoder().encode(process.env.JWT_SECRET);
-
-// export async function extractUserId(request) {
-//   try {
-//     const token = request.cookies.get(process.env.TOKEN_KEY)?.value;
-
-//     if (!token) return null;
-
-//     const { payload } = await jwtVerify(token, secret, {
-//       algorithms: ["HS256"],
-//     });
-
-//     return payload.sub || null;
-//   } catch (error) {
-//     return null;
-//   }
-// }
+// const secret = new TextEncoder().encode(process.env.JWT_SECRET);
 
 export async function extractUserId(request) {
   const cookieName = process.env.TOKEN_KEY;
@@ -55,23 +39,3 @@ export async function extractUserId(request) {
     return null;
   }
 }
-
-// export async function extractUserId(request) {
-//   const token = request.cookies.get(process.env.TOKEN_KEY)?.value;
-//   if (!token) {
-//     return null;
-//   }
-
-//   try {
-//     await jwtVerify(token, secret);
-//     const claims = decodeJwt(token);
-//     if (!claims.sub) {
-//       return null;
-//     }
-
-//     return claims.sub;
-//   } catch (error) {
-//     console.log(error);
-//     return null;
-//   }
-// }
