@@ -2,8 +2,9 @@ import { NextResponse } from "next/server";
 
 import prisma from "@/lib/prisma";
 
-import { extractUserId, parseBody, wrapWithTryCatch } from "@/utils/api.utils";
+import { parseBody, wrapWithTryCatch } from "@/utils/api.utils";
 import { hashPassword } from "@/utils/bcrypt.utils";
+import { extractUserId } from "@/utils/edge-auth.utils";
 
 export async function GET(request) {
   return wrapWithTryCatch(async () => {

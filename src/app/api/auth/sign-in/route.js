@@ -6,15 +6,14 @@ import { parseBody, setAuthCookie, wrapWithTryCatch } from "@/utils/api.utils";
 import { comparePassword } from "@/utils/bcrypt.utils";
 
 export async function POST(request) {
-  return wrapWithTryCatch(
-    async () => {
-      const [parsError, body] = await parseBody(request);
+  return wrapWithTryCatch(async () => {
+    const [parsError, body] = await parseBody(request);
 
-      if (parsError !== null) {
-        return NextResponse.json({ error: parsError }, { status: 400 });
-      }
+    if (parsError !== null) {
+      return NextResponse.json({ error: parsError }, { status: 400 });
+    }
 
-      try {
+    try {
       const foundUser = await prisma.user.findUnique({
         where: { username: body.username },
       });
@@ -36,12 +35,11 @@ export async function POST(request) {
       await setAuthCookie(foundUser.id);
 
       return NextResponse.json({ data: null }, { status: 200 });
-    }
-     catch (error) {
+    } catch (error) {
       return NextResponse.json(
         { error: "ارتباط با سرور قطع هست" },
         { status: 500 },
       );
     }
-});
+  });
 }
