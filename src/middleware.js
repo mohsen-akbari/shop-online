@@ -8,8 +8,14 @@ export async function middleware(request) {
   const isPublicPage =
     pathname === "/auth/sign-in" || pathname === "/auth/sign-up";
 
+  const isApiRoute = pathname.startsWith("/api");
+
   try {
     const userId = await extractUserId(request);
+
+    if (!userId && isApiRoute) {
+      return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
+    }
 
     if (!userId && !isPublicPage) {
       const loginUrl = new URL("/auth/sign-in", request.url);
@@ -34,5 +40,5 @@ export async function middleware(request) {
 }
 
 export const config = {
-  matcher: ["/((?!api|_next/static|_next/image|favicon.ico|.*\\..*).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\..*).*)"],
 };
