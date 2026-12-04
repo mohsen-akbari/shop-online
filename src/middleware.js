@@ -2,21 +2,34 @@ import { NextResponse } from "next/server";
 
 import { extractUserId } from "@/utils/edge-auth.utils";
 
+const publicPages = ["/auth/sign-in", "/auth/sign-up"];
+
+const publicApiRoutes = ["/api/auth/sign-in", "/api/auth/sign-up"];
+
 export async function middleware(request) {
   const { pathname } = request.nextUrl;
 
-  const isPublicPage =
-    pathname === "/auth/sign-in" || pathname === "/auth/sign-up";
-
-  const isApiRoute = pathname.startsWith("/api");
+  const isPublicPage = publicPages.includes(pathname);
+  const isPublicApi = publicApiRoutes.includes(pathname);
+  const isApiRoute = pathname.startsWith("/api/");
 
   try {
-    const userId = await extractUserId(request);
-
-    if (!userId && isApiRoute) {
-      return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
+    // API های عمومی نیازی به احراز هویت ندارند
+    if (isPublicApi) {
+      return NextResponse.next();
     }
 
+    const userId = await extractUserId(request);
+
+    // API های محافظت شده
+    if (!userId && isApiRoute) {
+      return NextResponse.json(
+        { error: "ابتدا وارد حساب کاربری خود شوید." },
+        { status: 401 },
+      );
+    }
+
+    // صفحات محافظت شده
     if (!userId && !isPublicPage) {
       const loginUrl = new URL("/auth/sign-in", request.url);
 
@@ -33,9 +46,7 @@ export async function middleware(request) {
   } catch (error) {
     console.error("Middleware Error:", error);
 
-    return new NextResponse("سرور خطا میدهد", {
-      status: 500,
-    });
+    return NextResponse.json({ error: "خطای داخلی سرور" }, { status: 500 });
   }
 }
 

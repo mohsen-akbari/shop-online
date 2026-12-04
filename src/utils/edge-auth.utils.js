@@ -1,7 +1,5 @@
 import { jwtVerify } from "jose/jwt/verify";
 
-// const secret = new TextEncoder().encode(process.env.JWT_SECRET);
-
 export async function extractUserId(request) {
   const cookieName = process.env.TOKEN_KEY;
   const secretValue = process.env.TOKEN_SECRET;
