@@ -54,7 +54,7 @@ export async function setAuthCookie(userId) {
   cookieStore.set(process.env.TOKEN_KEY, token, {
     secure: true,
     httpOnly: true,
-    sameSite: "none",
+    sameSite: "lax",
     path: "/",
     maxAge: 3 * 24 * 3600,
   });

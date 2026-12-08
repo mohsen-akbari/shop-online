@@ -7,6 +7,16 @@ export default async function ProductCarouselComponent({ title, url, brand }) {
     // دریافت Cookie کاربر
     const cookieStore = cookies();
 
+    // تشخیص آدرس سرور در محیط‌های مختلف
+    // const baseUrl =
+    //   process.env.NEXT_PUBLIC_SITE_URL ||
+    //   (process.env.VERCEL_URL
+    //     ? `https://${process.env.VERCEL_URL}`
+    //     : "http://localhost:3000");
+
+    // ساخت آدرس کامل API
+    // const apiUrl = new URL(url, baseUrl);
+
     // دریافت محصولات
     const response = await fetch(url, {
       headers: {

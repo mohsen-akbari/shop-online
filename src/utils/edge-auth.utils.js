@@ -20,8 +20,6 @@ export async function extractUserId(request) {
   }
 
   try {
-    const secretValue = process.env.TOKEN_SECRET;
-
     const secretKey = new TextEncoder().encode(secretValue);
 
     const { payload } = await jwtVerify(token, secretKey, {
