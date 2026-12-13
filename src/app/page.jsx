@@ -11,11 +11,9 @@ import styles from "./page.module.css";
 // صفحه اصلی به دلیل استفاده از اطلاعات Cookie داینامیک است
 export const dynamic = "force-dynamic";
 
-const baseUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_URL
-    ? `https://${process.env.VERCEL_URL}`
-    : "http://localhost:3000");
+const baseUrl = process.env.VERCEL_URL
+  ? `https://${process.env.VERCEL_URL}`
+  : "http://localhost:3000";
 
 export default function Home() {
   return (
