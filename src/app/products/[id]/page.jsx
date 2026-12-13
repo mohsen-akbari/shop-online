@@ -20,7 +20,7 @@ export default async function Page({ params }) {
   // ساخت آدرس کامل API
   const apiUrl = new URL(`/api/products/${id}`, baseUrl);
   try {
-    const res = await fetch(apiUrl, {
+    const res = await fetch(apiUrl.href, {
       headers: {
         Cookie: cookieStore.toString(),
       },

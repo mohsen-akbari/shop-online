@@ -12,7 +12,7 @@ import styles from "./page.module.css";
 export const dynamic = "force-dynamic";
 
 const baseUrl = process.env.VERCEL_URL
-  ? `https://${process.env.VERCEL_URL}`
+  ? process.env.VERCEL_URL
   : "http://localhost:3000";
 
 export default function Home() {
