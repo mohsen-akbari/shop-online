@@ -13,16 +13,12 @@ export default async function Page({ params }) {
   const cookieStore = cookies();
 
   // تشخیص آدرس سرور در محیط‌های مختلف
-  const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.VERCEL_URL
-      ? `https://${process.env.VERCEL_URL}`
-      : "http://localhost:3000");
+  const baseUrl = process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : "http://localhost:3000";
 
   // ساخت آدرس کامل API
   const apiUrl = new URL(`/api/products/${id}`, baseUrl);
-
-  console.log(params);
   try {
     const res = await fetch(apiUrl, {
       headers: {
