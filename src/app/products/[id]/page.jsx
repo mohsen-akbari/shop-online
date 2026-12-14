@@ -14,10 +14,8 @@ export default async function Page({ params }) {
 
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL;
 
-  const apiUrl = new URL(`/api/products/${id}`, baseUrl);
-
   try {
-    const res = await fetch(apiUrl.href, {
+    const res = await fetch(`${baseUrl}/api/products/${id}`, {
       headers: {
         Cookie: cookieStore.toString(),
       },
