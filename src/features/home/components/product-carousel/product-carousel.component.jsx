@@ -78,6 +78,13 @@ export default async function ProductCarouselComponent({ title, url, brand }) {
       throw new Error("ساختار محصولات معتبر نیست");
     }
 
+    console.log("API REQUEST DEBUG:", {
+  requestedUrl: url,
+  responseUrl: response.url,
+  status: response.status,
+  redirected: response.redirected,
+  contentType: response.headers.get("content-type"),
+});
     return (
       <ProductSliderComponent
         title={title}
