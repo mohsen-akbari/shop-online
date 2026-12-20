@@ -1,31 +1,29 @@
 .my-swiper {
   position: relative;
-  height: 20rem;
-  max-inline-size: 1432px;
   width: 100%;
+  max-width: 1432px;
+  min-width: 0;
+  aspect-ratio: 1432 / 320;
+  overflow: hidden;
+  border-radius: var(--border-radius);
 }
 
 .swiper {
   width: 100%;
-  height: 20rem;
-  border-radius: var(--border-radius);
+  height: 100%;
+  overflow: hidden;
 }
 
 .swiper-slide {
-  border-radius: var(--border-radius);
-  text-align: center;
-  font-size: 18px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
 
-  img {
-    border-radius: var(--border-radius);
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: fill;
-  }
+.banner-image {
+  object-fit: fill;
+  object-position: center;
 }
 
 .custom-navigation {
@@ -35,7 +33,6 @@
   z-index: 10;
   display: flex;
   gap: 0.5rem;
-  /* margin-top: 20px; */
 }
 
 .custom-navigation button {
@@ -44,31 +41,20 @@
   justify-content: center;
   width: 45px;
   height: 45px;
-
   border: 1px solid #ddd;
   border-radius: 50%;
-
   background: white;
   color: #222;
-
   cursor: pointer;
-
-  transition: 0.09s ease;
   box-shadow: var(--shadow-400);
-}
-
-.custom-navigation button:active {
-  transform: scale(0.92);
 }
 
 .swiper :global(.swiper-pagination-bullet) {
   width: 1rem;
-  box-shadow: var(--shadow-100);
   height: 0.4rem;
   border-radius: 2rem;
   background: #8a8a8a;
   opacity: 1;
-  transition: all 0.3s ease;
 }
 
 .swiper :global(.swiper-pagination-bullet-active) {
@@ -78,4 +64,47 @@
 
 .swiper :global(.swiper-pagination) {
   bottom: 0.2rem;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .my-swiper {
+    aspect-ratio: 1200 / 300;
+    border-radius: 0;
+
+    .banner-image {
+      border-radius: var(--border-radius);
+    }
+
+    .swiper :global(.swiper-pagination-bullet) {
+      width: 0.4rem;
+      height: 0.3rem;
+      border-radius: 5rem;
+    }
+
+    .swiper :global(.swiper-pagination-bullet-active) {
+      width: 0.7rem;
+    }
+
+    .swiper :global(.swiper-pagination) {
+      bottom: 0rem;
+    }
+  }
+
+  .custom-navigation {
+    display: none;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .my-swiper {
+    aspect-ratio: 1200 / 300;
+  }
+}
+
+@media (max-width: 480px) {
+  .my-swiper {
+    aspect-ratio: 1500 / 500;
+  }
 }

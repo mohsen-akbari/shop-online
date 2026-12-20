@@ -30,7 +30,7 @@
 
     display: grid;
     justify-items: end;
-    gap: 1rem;
+    gap: 2rem;
 
     .certificates {
       display: flex;
@@ -50,13 +50,14 @@
     }
 
     .socials {
+      width: 15.2rem;
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 1rem;
-      margin-inline-end: 3.5rem;
-      margin-block-start: 2rem;
+      direction: ltr;
 
-      > li {
+      li {
         a {
           display: flex;
           align-items: center;
@@ -89,5 +90,26 @@
     text-align: center;
     color: #fff;
     font-size: var(--fz-300);
+  }
+}
+
+@media (max-width: 768px) {
+  .footer {
+    grid-template-areas: "writings writings" "visuals visuals" "copy copy";
+    gap: 3rem;
+
+    .writings {
+      text-align: center;
+    }
+
+    .visuals {
+      width: 100%;
+      place-items: center;
+      gap: 2rem;
+
+      .socials {
+        margin: 0;
+      }
+    }
   }
 }

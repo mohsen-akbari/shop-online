@@ -1,22 +1,33 @@
 .swiper-container {
   position: relative;
-  height: auto;
+  width: 100%;
+  min-width: 0;
   max-inline-size: 1432px;
+  height: auto;
   padding-block: 15px 20px;
   border-radius: var(--border-radius);
   background-color: var(--color-white);
   border: 1px solid #e8e8f0;
+  overflow: hidden;
 
   .swiper-container-header {
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
     padding-inline: 20px;
     margin-block-end: 20px;
+
+    h3 {
+      font-size: var(--fz-500);
+    }
 
     a {
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
+      white-space: nowrap;
       font-size: var(--fz-300);
       padding: 0.5rem 0.8rem;
       border: 1px solid var(--color-border);
@@ -26,6 +37,7 @@
       &:hover {
         background-color: var(--color-gray-97);
       }
+
       svg {
         margin-inline-start: 0.2rem;
       }
@@ -40,17 +52,17 @@
     .swiper-slide {
       text-align: center;
       font-size: 18px;
-      border: 1px solid var(--color-gray-90);
       margin-block: 1px;
       border-radius: var(--border-radius);
-      padding-inline: 5px;
-      padding-block: 20px;
+      padding: 20px 5px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       flex-shrink: 0;
       border: 1px solid #ececf2;
+      background-color: var(--color-white);
+      overflow: hidden;
 
       &:hover h2 {
         color: #4d01d2;
@@ -59,13 +71,13 @@
       .swiper-slide-img {
         display: block;
         width: 100%;
-        height: 100%;
-        object-fit: fill;
+        height: 150px;
+        object-fit: contain;
       }
 
       h2 {
+        width: 100%;
         margin-top: 1rem;
-        text-justify: auto;
         text-align: justify;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -75,12 +87,14 @@
         line-height: 1.8;
         font-size: var(--fz-200);
         transition: color 0.05s linear;
+        overflow-wrap: anywhere;
       }
 
       .product-rate {
+        width: 100%;
         margin-block-start: 0.6rem;
         display: flex;
-        align-content: center;
+        align-items: center;
         gap: 0.3rem;
         justify-content: end;
 
@@ -97,6 +111,7 @@
         margin-top: 0.7rem;
         font-size: var(--fz-500);
         font-weight: bold;
+        overflow-wrap: anywhere;
 
         span {
           font-size: var(--fz-100);
@@ -152,7 +167,6 @@
 .prev-btn {
   position: absolute;
   top: 50%;
-  /* transform: translateY(-50%); */
   z-index: 30;
   display: flex;
   justify-content: center;
@@ -168,6 +182,7 @@
   transition:
     transform 0.09s ease,
     box-shadow 0.2s ease;
+
   &:active {
     transform: scale(0.92);
     box-shadow: 0 2px 5px rgba(218, 218, 219, 0.35);
@@ -180,4 +195,125 @@
 
 .prev-btn {
   left: 1rem;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .swiper-container {
+    .swiper-container-header {
+      padding-inline: 15px;
+    }
+
+    .swiper-container-body {
+      padding-inline: 15px;
+
+      .swiper-slide {
+        padding: 15px 5px;
+
+        .swiper-slide-img {
+          height: 135px;
+        }
+      }
+    }
+  }
+
+  .next-btn,
+  .prev-btn {
+    display: none;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .swiper-container {
+    padding-block: 12px 15px;
+
+    .swiper-container-header {
+      padding-inline: 12px;
+      margin-block-end: 12px;
+      gap: 0.5rem;
+
+      h3 {
+        font-size: var(--fz-400);
+      }
+
+      a {
+        font-size: var(--fz-200);
+        padding: 0.4rem 0.5rem;
+      }
+
+      svg {
+        height: 0.6rem;
+        width: 0.6rem;
+      }
+    }
+
+    .swiper-container-body {
+      padding-inline: 10px;
+
+      .swiper-slide {
+        padding: 12px 5px;
+
+        .swiper-slide-img {
+          height: 115px;
+        }
+
+        h2 {
+          font-size: var(--fz-200);
+          margin-top: 0.6rem;
+        }
+
+        .product-rate {
+          margin-block-start: 0.4rem;
+        }
+
+        .product-price {
+          font-size: var(--fz-300);
+        }
+      }
+    }
+  }
+
+  .next-btn,
+  .prev-btn {
+    display: none;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .swiper-container {
+    .swiper-container-header {
+      padding-inline: 10px;
+
+      a {
+        font-size: var(--fz-200);
+      }
+
+      h3 {
+        font-size: var(--fz-300);
+      }
+    }
+
+    .swiper-container-body {
+      padding-inline: 8px;
+
+      .swiper-slide {
+        padding: 10px 4px;
+
+        .swiper-slide-img {
+          height: 100px;
+        }
+
+        h2 {
+          line-height: 1.6;
+        }
+      }
+    }
+  }
+
+  .next-btn,
+  .prev-btn {
+    display: none;
+  }
 }

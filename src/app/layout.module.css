@@ -1,10 +1,8 @@
 .layout {
   inline-size: 100%;
-  /* margin-block-start: calc(2rem + (100vw / 50.85)); */
-  margin-block-start: 2rem;
+  margin-block: clamp(0.5rem, 5vw, 3rem);
   display: grid;
   grid-template-rows: 1fr;
-  padding-block: 1rem 3rem;
   place-items: center;
   margin-inline: auto;
   min-block-size: 25rem;

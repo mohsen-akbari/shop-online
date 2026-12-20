@@ -102,24 +102,28 @@ export default function ProductSliderComponent({ title, products, brand }) {
         grabCursor={true}
         speed={600}
         breakpoints={{
-          0: {
-            slidesPerView: 5,
+          380: {
+            slidesPerView: 2.2,
             spaceBetween: 10,
           },
-          480: {
-            slidesPerView: 6,
+          500: {
+            slidesPerView: 2.8,
+            spaceBetween: 10,
+          },
+          600: {
+            slidesPerView: 3.4,
             spaceBetween: 10,
           },
           768: {
-            slidesPerView: 5.4,
+            slidesPerView: 4.2,
             spaceBetween: 10,
           },
           1024: {
-            slidesPerView: 5.7,
+            slidesPerView: 5.2,
             spaceBetween: 10,
           },
           1280: {
-            slidesPerView: 6,
+            slidesPerView: 6.5,
             spaceBetween: 10,
           },
         }}

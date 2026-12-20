@@ -7,15 +7,12 @@ import Image from "next/image";
 import img1 from "@/../public/images/banner/banner-slider-1.webp";
 import img2 from "@/../public/images/banner/banner-slider-2.png";
 import img3 from "@/../public/images/banner/banner-slider-3.webp";
+import img4 from "@/../public/images/banner/banner-slider-4.png";
+import img5 from "@/../public/images/banner/banner-slider-5.webp";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
-import {
-  Autoplay,
-  HashNavigation,
-  Navigation,
-  Pagination,
-} from "swiper/modules";
+import { Autoplay, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 import MingcuteArrowLeftLine from "@/icons/MingcuteArrowLeftLine";
@@ -24,41 +21,22 @@ import MingcuteArrowRightLine from "@/icons/MingcuteArrowRightLine";
 import styles from "./banner-slider.module.css";
 
 export default function BannerSliderComponent() {
-  const prevRef = useRef(null);
-  const nextRef = useRef(null);
   const swiperRef = useRef(null);
 
-  const handleNext = () => {
+  const handleSlide = (direction) => {
     const swiper = swiperRef.current;
 
-    if (!swiper) return;
-    swiper.autoplay.stop();
-    swiper.params.speed = 50;
-    swiper.slideNext();
-
-    setTimeout(() => {
-      if (swiper && !swiper.destroyed) {
-        swiper.params.speed = 800;
-        swiper.autoplay.start();
-      }
-    }, 50);
-  };
-
-  const handlePrev = () => {
-    const swiper = swiperRef.current;
-
-    if (!swiper) return;
+    if (!swiper || swiper.destroyed) return;
 
     swiper.autoplay.stop();
-    swiper.params.speed = 50;
-    swiper.slidePrev();
 
-    setTimeout(() => {
-      if (swiper && !swiper.destroyed) {
-        swiper.params.speed = 800;
-        swiper.autoplay.start();
-      }
-    }, 50);
+    if (direction === "next") {
+      swiper.slideNext(600);
+    } else {
+      swiper.slidePrev(600);
+    }
+
+    swiper.autoplay.start();
   };
 
   return (
@@ -66,6 +44,9 @@ export default function BannerSliderComponent() {
       <Swiper
         dir="rtl"
         loop={true}
+        loopPreventsSliding={false}
+        centeredSlides={true}
+        slidesPerGroup={1}
         autoplay={{
           delay: 2000,
           disableOnInteraction: false,
@@ -73,47 +54,53 @@ export default function BannerSliderComponent() {
         onSwiper={(swiper) => {
           swiperRef.current = swiper;
         }}
-        speed={800}
-        freeMode={false}
-        centeredSlides={false}
+        speed={600}
         grabCursor={true}
         pagination={{
           clickable: true,
         }}
         slidesPerView={1}
-        spaceBetween={30}
-        hashNavigation={{
-          watchState: true,
+        spaceBetween={0}
+        breakpoints={{
+          0: {
+            slidesPerView: 1.08,
+            spaceBetween: 8,
+          },
+          480: {
+            slidesPerView: 1.1,
+            spaceBetween: 5,
+          },
+          768: {
+            slidesPerView: 1.12,
+            spaceBetween: 12,
+          },
+          1024: {
+            slidesPerView: 1,
+            spaceBetween: 0,
+          },
         }}
-        modules={[Pagination, Navigation, HashNavigation, Autoplay]}
+        modules={[Pagination, Autoplay]}
         className={styles.swiper}
       >
-        <SwiperSlide className={styles["swiper-slide"]}>
-          <Image src={img1} alt="banner" />
-        </SwiperSlide>
-        <SwiperSlide className={styles["swiper-slide"]}>
-          {" "}
-          <Image src={img2} alt="banner" />
-        </SwiperSlide>
-        <SwiperSlide className={styles["swiper-slide"]}>
-          {" "}
-          <Image src={img3} alt="banner" />
-        </SwiperSlide>
+        {[img1, img2, img3, img4, img5].map((image, index) => (
+          <SwiperSlide key={index} className={styles["swiper-slide"]}>
+            <Image
+              src={image}
+              alt={`بنر فروشگاه ${index + 1}`}
+              fill
+              priority={index === 0}
+              sizes="(max-width: 768px) 100vw, 1432px"
+              className={styles["banner-image"]}
+            />
+          </SwiperSlide>
+        ))}
       </Swiper>
       <div className={styles["custom-navigation"]}>
-        <button
-          ref={prevRef}
-          className={styles["prev-btn"]}
-          onClick={handlePrev}
-        >
+        <button type="button" onClick={() => handleSlide("prev")}>
           <MingcuteArrowRightLine color="#4f4f4f" />
         </button>
 
-        <button
-          ref={nextRef}
-          className={styles["next-btn"]}
-          onClick={handleNext}
-        >
+        <button type="button" onClick={() => handleSlide("next")}>
           <MingcuteArrowLeftLine color="#4f4f4f" />
         </button>
       </div>
