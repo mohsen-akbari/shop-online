@@ -112,6 +112,8 @@ export default function SignInFormComponent() {
         return;
       }
 
+      if (!formRef.current) return;
+
       setLoading(false);
       setSubmit(true);
       formRef.current.reset();

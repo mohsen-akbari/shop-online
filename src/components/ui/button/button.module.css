@@ -19,15 +19,12 @@
   transition-property: background-color, color;
 
   /* box-shadow: 0 2px 2px var(--color-primary); */
-  /* box-shadow: 0 2px 2px #6366f1; */
-
-  /* box-shadow: 0 2px 2px rgb(197, 197, 197); */
 
   transition: all 0.001s ease;
 
   &:active {
-  transform: translateY(2px);
-  /* box-shadow: 0 0px 0px var(--color-primary); */
+    transform: translateY(2px);
+    /* box-shadow: 0 0px 0px var(--color-primary); */
   }
 
   &:not(.inherit) {

@@ -33,7 +33,7 @@
 }
 
 /* Mobile */
-@media (max-width: 600px) {
+@media (max-width: 650px) {
   .container {
     grid-template-columns: 1fr;
     gap: 0.5rem;

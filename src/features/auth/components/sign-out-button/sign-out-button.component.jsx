@@ -10,7 +10,7 @@ export default function SignOutButtonComponent({ openSingOutModal }) {
   return (
     <ButtonComponent className={styles.button} onClick={openSingOutModal}>
       <MingcuteExitLine />
-      خروج
+      <span> خروج</span>
     </ButtonComponent>
   );
 }

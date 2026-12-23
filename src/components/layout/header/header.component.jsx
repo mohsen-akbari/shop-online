@@ -2,20 +2,23 @@
 
 import { useContext, useState } from "react";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 
 import clsx from "clsx";
 
+import logo from "@/../public/images/logo/lavinlogo.png";
+import SignOutButtonComponent from "@/features/auth/components/sign-out-button/sign-out-button.component";
 import { CartContext } from "@/features/cart/context/CartContext";
 
-import SignOutButtonComponent from "@/features/auth/components/sign-out-button/sign-out-button.component";
-
+import LineMdClose from "@/icons/LineMdClose";
 import MingcuteExitLine from "@/icons/MingcuteExitLine";
 import MingcuteHome3Line from "@/icons/MingcuteHome3Line";
 import MingcuteListCheck2Line from "@/icons/MingcuteListCheck2Line";
 import MingcuteShoppingCart2Line from "@/icons/MingcuteShoppingCart2Line";
 import MingcuteUser2Line from "@/icons/MingcuteUser3Line";
+import RadixIconsHamburgerMenu from "@/icons/RadixIconsHamburgerMenu";
 
 import { fetchWithToast } from "@/utils/fetch-utils";
 
@@ -36,6 +39,8 @@ export default function HeaderComponent() {
     open: false,
   });
 
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   const openSingOutModal = () => {
     setDeleteModal({
       open: true,
@@ -46,6 +51,14 @@ export default function HeaderComponent() {
     setDeleteModal({
       open: false,
     });
+  };
+
+  const toggleMenu = () => {
+    setIsMenuOpen((prev) => !prev);
+  };
+
+  const closeMenu = () => {
+    setIsMenuOpen(false);
   };
 
   const signOutClickHandler = async () => {
@@ -72,9 +85,15 @@ export default function HeaderComponent() {
       <header className={styles.header}>
         <div className={styles["header-container"]}>
           <nav>
+            <ButtonComponent
+              variant="default"
+              className={styles["hamburger-btn"]}
+              onClick={toggleMenu}
+            >
+              <RadixIconsHamburgerMenu width="1.5rem" height="1.5rem" />
+            </ButtonComponent>
             <div className={styles.img}>
-              <b>◆</b>
-              <span>لاوین</span>
+              <Image src={logo} alt="logo" width={60} height={60} />
             </div>
             <ul>
               <li>
@@ -115,7 +134,7 @@ export default function HeaderComponent() {
           <div className={styles["button-container"]}>
             <ButtonLinkComponent variant="primary" href="/cart">
               <MingcuteShoppingCart2Line />
-              سبد خرید
+              <span> سبد خرید</span>
               {cart?.length > 0 && (
                 <div className={styles.counter}>{cart.length}</div>
               )}
@@ -158,6 +177,68 @@ export default function HeaderComponent() {
           </div>
         </div>
       )}
+      <div
+        className={clsx(styles.menuOverlay, {
+          [styles.overlayOpen]: isMenuOpen,
+        })}
+        onClick={closeMenu}
+      />
+
+      <aside
+        className={clsx(styles.mobileDrawer, {
+          [styles.drawerOpen]: isMenuOpen,
+        })}
+        inert={!isMenuOpen}
+      >
+        <div className={styles.drawerHeader}>
+          <Image src={logo} alt="logo" width={50} height={50} />
+          <ButtonComponent className={styles.btnClose} onClick={closeMenu}>
+            <LineMdClose />
+          </ButtonComponent>
+        </div>
+        <div className={styles.drawerLinks}>
+          <ul>
+            <li>
+              <Link
+                href="/"
+                className={clsx(pathname === "/" && styles.active)}
+                onClick={closeMenu}
+              >
+                <MingcuteHome3Line height="1.5rem" width="1.5rem" />
+                خانه
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/products?sort=بهترین"
+                className={clsx(
+                  (pathname === "/products" ||
+                    pathname === `/products/${id}`) &&
+                    styles.active,
+                )}
+                onClick={closeMenu}
+              >
+                <MingcuteListCheck2Line height="1.5rem" width="1.5rem" />
+                محصولات
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/dashboard"
+                className={clsx(
+                  pathname === "/dashboard/profile" && styles.active,
+                )}
+                onClick={closeMenu}
+              >
+                <MingcuteUser2Line height="1.4rem" width="1.4rem" />
+                پروفایل
+              </Link>
+            </li>
+          </ul>
+          <SignOutButtonComponent openSingOutModal={openSingOutModal} />
+        </div>
+        {/* لینک‌های سایدبار */}
+      </aside>
     </>
   );
 }

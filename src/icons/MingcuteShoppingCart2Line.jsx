@@ -4,8 +4,8 @@ export function MingcuteShoppingCart2Line(props) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      width="1.4rem"
-      height="1.4rem"
+      width="1.7rem"
+      height="1.7rem"
       viewBox="0 0 24 24"
       {...props}
     >
