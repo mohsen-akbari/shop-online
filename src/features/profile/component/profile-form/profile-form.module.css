@@ -1,36 +1,51 @@
 .profile-form {
   display: grid;
-  gap: 1rem;
-
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 632px;
+  height: auto;
+  box-sizing: border-box;
   padding: 2rem 3rem !important;
-
+  margin: 0 auto;
   border: 1px solid #e8e8f0;
   box-shadow: none !important;
-  inline-size: min(40rem, 100%);
-  margin: auto;
-
-  width: 632px;
-  height: 378px;
+  border-radius: 1rem;
+  direction: rtl;
 
   h1 {
     text-align: center;
+    font-size: 1.5rem;
+    margin: 0;
   }
 
   form {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
+    width: 100%;
+
+    > div {
+      min-width: 0;
+    }
 
     .error {
       display: flex;
       align-items: center;
-      gap: 0.2rem;
+      justify-content: flex-start;
+      gap: 0.3rem;
       color: var(--color-danger);
-      margin-block-start: 0.3rem;
-      height: 1.8rem;
+      margin-block-start: 0rem;
+      min-height: 1.8rem;
+      height: auto;
+
+      svg {
+        flex-shrink: 0;
+      }
 
       > span {
-        font-size: var(--fz-200);
+        font-size: var(--fz-300);
+        line-height: 1.7;
+        overflow-wrap: anywhere;
       }
     }
 
@@ -39,7 +54,7 @@
     }
 
     .btn-container {
-      grid-column: 1 / 3;
+      grid-column: 1 / -1;
       width: 100%;
       display: flex;
       justify-content: center;
@@ -47,8 +62,9 @@
       .btn-edit {
         background: linear-gradient(135deg, #4f46e5, #7c3aed);
         color: var(--color-white);
-        height: 2.6rem;
-        inline-size: min(10rem, 100%);
+        min-height: 2.6rem;
+        width: 100%;
+        max-width: 10rem;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -62,17 +78,66 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 600px;
-  height: 380px;
+  width: 100%;
+  max-width: 632px;
+  min-height: 300px;
+  margin: auto;
 }
 
 .error-status {
+  width: 100%;
+  max-width: 400px;
+  box-sizing: border-box;
   margin: 0 auto;
-  width: 25%;
-  padding: 20px;
+  padding: 1rem;
   text-align: center;
   color: red;
   background-color: #f7e5e5;
-  padding: 1rem 2rem;
   border-radius: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .profile-form {
+    padding: 1.5rem 2rem !important;
+    gap: 1.25rem;
+
+    h1 {
+      font-size: 1.3rem;
+    }
+
+    form {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-form {
+    padding: 1rem !important;
+    gap: 1rem;
+    border-radius: 0.75rem;
+
+    h1 {
+      font-size: 1.1rem;
+    }
+
+    form {
+      gap: 0.5rem;
+
+      .btn-container {
+        .btn-edit {
+          margin-block-start: 1rem;
+          max-width: 100%;
+          min-height: 2.8rem;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 360px) {
+  .profile-form {
+    padding: 0.75rem !important;
+  }
 }
